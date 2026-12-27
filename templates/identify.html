@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identify Birds | Avian AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Avian AI</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/identify" class="active">Identify Birds</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<section class="identify-page">
+
+    <div class="page-heading">
+        <h1>Identify Bird Sounds</h1>
+        <p>Upload an audio recording and discover the birds behind the sounds.</p>
+    </div>
+
+    <div class="upload-card">
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+
+            <label for="audioInput" class="upload-area">
+                <span class="upload-icon">🎵</span>
+                <h3>Upload Bird Audio</h3>
+                <p id="fileName">Click here to browse your audio file</p>
+                <input type="file" id="audioInput" name="audio"
+                       accept=".wav,.mp3,.flac,.ogg,.m4a" hidden>
+            </label>
+
+            <div id="audioPreview" class="audio-preview hidden">
+                <audio id="audioPlayer" controls></audio>
+            </div>
+
+            <button type="submit" id="identifyButton" class="primary-button">
+                <span id="buttonText">Identify Bird</span>
+                <span id="loadingText" class="hidden">Analysing Audio...</span>
+            </button>
+
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+
+
+    {% if main_bird %}
+
+    <section class="results-section">
+
+        <div class="result-heading">
+            <h2>Bird Identification Results</h2>
+            <p>Here are the bird species detected in your recording.</p>
+        </div>
+
+        <!-- MAIN PREDICTION -->
+
+        <div class="bird-result-card main-bird-card">
+
+            <span class="result-label">Most Likely Bird</span>
+
+            {% if main_bird.image %}
+            <img
+                src="{{ url_for('static', filename='images/birds/' + main_bird.image) }}"
+                alt="{{ main_bird.name }}"
+                class="bird-photo">
+            {% else %}
+            <div class="image-placeholder">🐦 Image unavailable</div>
+            {% endif %}
+
+            <div class="bird-details">
+                <h2>{{ main_bird.name }}</h2>
+
+                <p class="scientific-name">
+                    {{ main_bird.scientific }}
+                </p>
+
+                <p>{{ main_bird.description }}</p>
+
+                <div class="bird-facts">
+                    <p><strong>Habitat:</strong> {{ main_bird.habitat }}</p>
+                    <p><strong>Diet:</strong> {{ main_bird.diet }}</p>
+                </div>
+
+                <div class="confidence">
+                    Model score: {{ main_bird.confidence }}%
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- OTHER DETECTED BIRDS -->
+
+        {% if other_birds %}
+
+        <div class="other-birds-section">
+
+            <h2>Other Possible Birds</h2>
+            <p>Additional species with scores above the detection threshold.</p>
+
+            <div class="bird-cards-grid">
+
+                {% for bird in other_birds %}
+
+                <div class="bird-result-card">
+
+                    {% if bird.image %}
+                    <img
+                        src="{{ url_for('static', filename='images/birds/' + bird.image) }}"
+                        alt="{{ bird.name }}"
+                        class="bird-photo">
+                    {% else %}
+                    <div class="image-placeholder">🐦 Image unavailable</div>
+                    {% endif %}
+
+                    <div class="bird-details">
+                        <h3>{{ bird.name }}</h3>
+
+                        <p class="scientific-name">
+                            {{ bird.scientific }}
+                        </p>
+
+                        <p>{{ bird.description }}</p>
+
+                        <p><strong>Habitat:</strong> {{ bird.habitat }}</p>
+                        <p><strong>Diet:</strong> {{ bird.diet }}</p>
+
+                        <div class="confidence">
+                            Model score: {{ bird.confidence }}%
+                        </div>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        {% endif %}
+
+        <p class="result-disclaimer">
+            Note: Model scores indicate the model's output, not guaranteed probabilities.
+            Results may vary with audio quality and background noise.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 Avian AI | Discover the Birds Around You</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

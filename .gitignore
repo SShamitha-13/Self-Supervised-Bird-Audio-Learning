@@ -1,0 +1,8 @@
+datasets/
+*.pkl
+__pycache__/
+venv/
+.env
+*.pyc
+models/
+processed_data/

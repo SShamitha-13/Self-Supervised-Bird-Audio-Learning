@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Avian AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="inner-header">
+
+        <nav class="navbar">
+
+            <a href="/" class="logo">AVIAN <span>AI.</span></a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/identify">Identify Birds</a>
+                <a href="/about" class="active">About</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="about-hero">
+
+            <div class="section-label">OUR PROJECT</div>
+
+            <h1>About Avian AI</h1>
+
+            <p>
+                Bringing technology and nature together through
+                intelligent bird sound recognition.
+            </p>
+
+        </section>
+
+
+        <section class="about-main">
+
+            <div class="about-block">
+
+                <div class="section-label">INTRODUCTION</div>
+
+                <h2>Discover the Birds Around You</h2>
+
+                <p>
+                    Avian AI is a machine-learning-based bird sound
+                    recognition platform designed to identify selected
+                    bird species from audio recordings.
+                </p>
+
+                <p>
+                    By analysing sound characteristics and extracting
+                    meaningful audio features, the system predicts
+                    possible bird species and presents the most likely
+                    identification along with other possible detections.
+                </p>
+
+            </div>
+
+
+            <div class="about-block">
+
+                <div class="section-label">HOW IT WORKS</div>
+
+                <h2>From Sound to Identification</h2>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <span>01</span>
+                        <h3>Audio Input</h3>
+                        <p>Users upload a bird sound recording.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span>02</span>
+                        <h3>Feature Extraction</h3>
+                        <p>The system extracts MFCC audio features.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span>03</span>
+                        <h3>AI Prediction</h3>
+                        <p>The trained model analyses the extracted features.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span>04</span>
+                        <h3>Bird Identification</h3>
+                        <p>The website displays the main and other possible detections.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-block technology-block">
+
+                <div class="section-label">TECHNOLOGY</div>
+
+                <h2>Technologies Used</h2>
+
+                <div class="tech-list">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>Machine Learning</span>
+                    <span>Librosa</span>
+                    <span>NumPy</span>
+                    <span>Scikit-learn</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+            </div>
+
+
+            <div class="about-cta">
+
+                <h2>Ready to discover a bird?</h2>
+
+                <p>
+                    Explore the sounds of nature with Avian AI.
+                </p>
+
+                <a href="/identify" class="hero-button">
+                    Explore Bird Sounds →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="footer-logo">AVIAN <span>AI.</span></div>
+        <p>Discover the Birds Around You</p>
+        <p class="copyright">© 2026 Avian AI. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

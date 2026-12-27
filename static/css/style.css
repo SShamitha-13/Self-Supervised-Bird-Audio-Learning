@@ -1,0 +1,1250 @@
+
+/* ==========================================
+   AVIAN AI - COMPLETE WEBSITE STYLESHEET
+========================================== */
+
+/* 1. GENERAL STYLING */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --forest: #203d2d;
+    --dark-green: #294b37;
+    --green: #55764d;
+    --light-green: #e8efdf;
+    --cream: #f7f7f0;
+    --white: #ffffff;
+    --text: #304438;
+    --muted: #788277;
+    --border: #e5eade;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffefa;
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==========================================
+   2. NAVIGATION
+========================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffefa;
+    border-bottom: 1px solid #edf0e8;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--forest);
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #8ca879;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #536052;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--forest);
+    border-bottom-color: #78966c;
+}
+
+.inner-header {
+    background: var(--forest);
+}
+
+
+/* ==========================================
+   3. HOMEPAGE HERO
+========================================== */
+
+.avian-hero {
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 65px 10%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(232, 238, 214, 0.97) 0%,
+            rgba(232, 238, 214, 0.88) 42%,
+            rgba(30, 65, 37, 0.08) 100%
+        ),
+        url("../images/hero-bird.png") center 45% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.hero-tag,
+.eyebrow,
+.section-label {
+    display: inline-block;
+    color: #698257;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 5.5vw, 67px);
+    line-height: 1.13;
+    color: #193d29;
+    margin: 22px 0;
+}
+
+.hero-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: var(--forest);
+}
+
+.hero-content p {
+    color: #485849;
+    max-width: 490px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 27px;
+    padding: 14px 26px;
+    background: var(--forest);
+    color: white;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.hero-button:hover {
+    background: #456c4c;
+    transform: translateY(-2px);
+}
+
+.hero-button span {
+    margin-left: 9px;
+}
+
+
+/* ==========================================
+   4. HOMEPAGE INTRODUCTION
+========================================== */
+
+.home-intro {
+    padding: 85px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background: #fffefa;
+}
+
+.intro-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    line-height: 1.35;
+    color: var(--forest);
+    margin-top: 18px;
+}
+
+.intro-description p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.text-link:hover {
+    color: var(--forest);
+}
+
+
+/* ==========================================
+   5. HOMEPAGE HOW IT WORKS
+========================================== */
+
+.home-process {
+    padding: 80px 9%;
+    background: var(--cream);
+}
+
+.process-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.process-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: var(--forest);
+    margin: 15px 0 10px;
+}
+
+.process-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.process-card {
+    background: white;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: 0.25s;
+}
+
+.process-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(32, 61, 45, 0.08);
+}
+
+.process-number {
+    color: #82966e;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.process-card h3 {
+    color: var(--forest);
+    font-size: 17px;
+    margin: 18px 0 10px;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   6. HOMEPAGE CALL TO ACTION
+========================================== */
+
+.home-cta {
+    margin: 55px 8%;
+    padding: 55px 25px;
+    text-align: center;
+    background: #eaf0e3;
+    border-radius: 10px;
+}
+
+.home-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.home-cta p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   7. FOOTER
+========================================== */
+
+footer,
+.home-footer {
+    background: var(--forest);
+    color: #e1e9df;
+    padding: 38px 8%;
+    text-align: center;
+}
+
+.home-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    text-align: left;
+}
+
+.footer-logo,
+.home-footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: white;
+}
+
+.footer-logo span {
+    color: #c9d9a8;
+}
+
+.home-footer p,
+footer p {
+    color: #cbd8c9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a,
+footer a {
+    color: #e4eee1;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.footer-links a:hover,
+footer a:hover {
+    color: #c9d9a8;
+}
+
+.home-footer small,
+.copyright {
+    color: #b7c9b5;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   8. IDENTIFY BIRDS PAGE
+========================================== */
+
+.identify-page {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 25px 90px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: clamp(35px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.page-heading p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.identify-page .upload-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* Upload card */
+
+.upload-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 42px;
+    box-shadow: 0 10px 35px rgba(32, 61, 45, 0.07);
+    text-align: center;
+}
+
+.upload-card h2,
+.about-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.upload-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+
+/* Upload area */
+
+.upload-area {
+    display: block;
+    max-width: 550px;
+    margin: auto;
+    padding: 38px 20px;
+    border: 2px dashed #bdcbb3;
+    border-radius: 10px;
+    background: #f8faf5;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.upload-area:hover {
+    border-color: var(--green);
+    background: #f0f5eb;
+}
+
+.upload-icon {
+    font-size: 42px;
+    color: #668451;
+    margin-bottom: 15px;
+}
+
+.upload-area h3 {
+    color: var(--forest);
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.upload-area p {
+    color: #929990;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.upload-area input {
+    display: none;
+}
+
+.browse-text {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #e6eddf;
+    color: #38583b;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* Audio preview */
+
+.audio-preview {
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.audio-preview audio {
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Identify button */
+
+button {
+    border: none;
+    background: var(--dark-green);
+    color: white;
+    padding: 15px 35px;
+    margin-top: 22px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #42694b;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.supported-formats {
+    color: #929990;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   9. BIRD IDENTIFICATION RESULTS
+========================================== */
+
+.results-section {
+    margin-top: 45px;
+    text-align: left;
+}
+
+.results-section .section-label {
+    text-align: center;
+}
+
+.result-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bird-result-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+    margin-top: 25px;
+}
+
+.main-bird-card {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.result-label {
+    display: inline-block;
+    margin: 20px 25px 0;
+    padding: 8px 15px;
+    background: #e4f3e8;
+    color: #28613b;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bird-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #f4f7f3;
+}
+
+.main-bird-card .bird-photo {
+    height: 380px;
+    object-fit: contain;
+}
+
+.bird-details {
+    padding: 27px;
+}
+
+.bird-details h2,
+.bird-details h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    margin-bottom: 8px;
+}
+
+.scientific-name {
+    font-style: italic;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.bird-facts {
+    background: #f4f8f4;
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+.bird-facts p {
+    color: #59685a;
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.confidence {
+    color: #28613b;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+
+/* Other birds */
+
+.other-birds-section {
+    margin-top: 45px;
+}
+
+.other-birds-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--forest);
+    margin-bottom: 9px;
+}
+
+.other-birds-section > p {
+    color: #858d82;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.bird-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.other-bird-card {
+    background: #fafbf8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.other-bird-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(25, 50, 35, 0.08);
+}
+
+.small-bird-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.other-bird-card h4 {
+    color: #304b38;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.other-bird-card span {
+    color: #718b5e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.no-other-birds {
+    margin-top: 20px;
+    color: #858d82;
+    font-size: 14px;
+}
+
+.image-placeholder {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f4f0;
+    color: #555;
+}
+
+.disclaimer,
+.result-disclaimer {
+    margin: 30px auto;
+    max-width: 850px;
+    color: #888f85;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* Error message */
+
+.error-message {
+    margin-top: 25px;
+    padding: 15px;
+    background: #fff0ee;
+    color: #a83c32;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   10. ABOUT PAGE
+========================================== */
+
+.about-hero {
+    background:
+        linear-gradient(
+            rgba(17, 43, 29, 0.82),
+            rgba(17, 43, 29, 0.82)
+        ),
+        url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 25px;
+}
+
+.about-hero .section-label {
+    color: #d5e3b9;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #e3e9df;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.about-main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.about-block {
+    margin-bottom: 70px;
+}
+
+.about-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 33px;
+    color: var(--forest);
+    margin-bottom: 20px;
+}
+
+.about-block > p {
+    color: #737d70;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 15px;
+    max-width: 850px;
+}
+
+
+/* About process steps */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.step-card {
+    background: white;
+    padding: 25px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: 0.25s;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(32, 61, 45, 0.07);
+}
+
+.step-card span {
+    font-size: 25px;
+    font-weight: 700;
+    color: #81996c;
+}
+
+.step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--forest);
+    margin: 15px 0 10px;
+}
+
+.step-card p {
+    color: #7c8579;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Technology tags */
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.tech-list span {
+    background: #eaf0e4;
+    color: #3b6141;
+    border: 1px solid #dbe6d2;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* About call to action */
+
+.about-cta {
+    background: var(--forest);
+    color: white;
+    text-align: center;
+    padding: 55px 25px;
+    border-radius: 14px;
+}
+
+.about-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: white;
+}
+
+.about-cta p {
+    color: #d7e0d2;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.about-cta .hero-button {
+    background: #d5e3b9;
+    color: var(--forest);
+}
+
+.about-cta .hero-button:hover {
+    background: white;
+}
+
+
+/* ==========================================
+   11. OTHER EXISTING HOMEPAGE CLASSES
+========================================== */
+
+.hero {
+    min-height: 670px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 27, 20, 0.90),
+            rgba(9, 27, 20, 0.62),
+            rgba(9, 27, 20, 0.20)
+        ),
+        url("https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.home-hero {
+    min-height: 680px;
+}
+
+.welcome-section {
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 25px 45px;
+    text-align: center;
+}
+
+.welcome-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 680px;
+    margin: auto;
+}
+
+.secondary-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 24px;
+    border: 1px solid var(--green);
+    color: var(--dark-green);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.secondary-button:hover {
+    background: var(--dark-green);
+    color: white;
+}
+
+.home-features {
+    max-width: 1100px;
+    margin: 20px auto 90px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.home-features .feature-card {
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.feature-card {
+    padding: 28px 20px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(25, 50, 35, 0.08);
+}
+
+.feature-card span {
+    font-size: 30px;
+    color: #6b8a59;
+}
+
+.feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    margin: 15px 0 8px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   12. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 850px) {
+
+    .home-intro {
+        gap: 30px;
+        padding: 65px 7%;
+    }
+
+    .process-grid,
+    .feature-grid,
+    .home-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .avian-hero {
+        min-height: 450px;
+        padding: 50px 7%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .avian-hero {
+        min-height: 430px;
+        padding: 40px 7%;
+        background-position: 65% center;
+    }
+
+    .hero-content h1 {
+        font-size: 44px;
+    }
+
+    .hero-content h2 {
+        font-size: 24px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .home-intro {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+        gap: 22px;
+    }
+
+    .intro-heading h2 {
+        font-size: 30px;
+    }
+
+    .home-process {
+        padding: 55px 7%;
+    }
+
+    .process-grid,
+    .feature-grid,
+    .home-features,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-cta {
+        margin: 35px 5%;
+        padding: 40px 18px;
+    }
+
+    .home-cta h2 {
+        font-size: 26px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        gap: 16px;
+    }
+
+    .identify-page {
+        padding: 45px 15px 65px;
+    }
+
+    .upload-card {
+        padding: 28px 17px;
+    }
+
+    .upload-card h2 {
+        font-size: 28px;
+    }
+
+    .main-result {
+        padding: 25px 15px;
+    }
+
+    .main-bird-card .bird-photo {
+        height: 260px;
+    }
+
+    .bird-photo {
+        height: 220px;
+    }
+
+    .bird-details {
+        padding: 18px;
+    }
+
+    .about-hero {
+        padding: 75px 20px;
+    }
+
+    .about-main {
+        padding: 55px 20px;
+    }
+
+    .about-block h2 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+}
+/* Full-page background for Identify Birds */
+
+.identify-page {
+    min-height: 100vh;
+    width: 100%;
+    background:
+        linear-gradient(
+            rgba(20, 45, 30, 0.30),
+            rgba(20, 45, 30, 0.45)
+        ),
+        url("../images/nature.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding-bottom: 70px;
+}
+
+.page-heading {
+    color: white;
+}
+
+.upload-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+}
+/* Full background for the entire Identify page */
+
+body:has(.identify-page) {
+    background:
+        linear-gradient(
+            rgba(20, 45, 30, 0.30),
+            rgba(20, 45, 30, 0.45)
+        ),
+        url("../images/nature.png") center center / cover fixed no-repeat !important;
+}
+
+/* Remove the separate section background */
+.identify-page {
+    background: transparent !important;
+    min-height: 100vh;
+}
+
+/* Keep navbar transparent */
+body:has(.identify-page) .navbar {
+    background: rgba(20, 45, 30, 0.75);
+}
+
+/* Keep upload card readable */
+.upload-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+}
+
+/* Footer */
+body:has(.identify-page) .footer {
+    background: rgba(20, 45, 30, 0.85);
+    color: white;
+}
+/* Identify page navbar styling */
+
+body:has(.identify-page) .navbar {
+    background: rgba(20, 45, 30, 0.65) !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    color: white !important;
+}
+
+body:has(.identify-page) .navbar .logo,
+body:has(.identify-page) .navbar .nav-links a {
+    color: #ffffff !important;
+}
+
+body:has(.identify-page) .navbar .nav-links a:hover,
+body:has(.identify-page) .navbar .nav-links a.active {
+    color: #d8edc5 !important;
+}
+
+/* Remove unwanted white line */
+body:has(.identify-page) .navbar::after,
+body:has(.identify-page) .navbar::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Make page heading white */
+.identify-page .page-heading,
+.identify-page .page-heading h1,
+.identify-page .page-heading p {
+    color: #ffffff !important;
+}
+
+/* Results headings */
+.identify-page .result-heading h2,
+.identify-page .result-heading p,
+.identify-page .other-birds-section > h2,
+.identify-page .other-birds-section > p,
+.identify-page .result-disclaimer {
+    color: #ffffff !important;
+}
